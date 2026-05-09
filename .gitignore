@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+
+GameData/kOS-IR/kOS-IR.dll
+GameData/kOS-IR/kOS-IR.pdb

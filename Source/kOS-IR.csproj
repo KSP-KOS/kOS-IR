@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <ProjectName>kOS-IR</ProjectName>
+    <RootNamespace>kOS.AddOns.InfernalRobotics</RootNamespace>
+    <TargetFramework>net481</TargetFramework>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <KSPBT_ModRoot>$(MSBuildThisFileDirectory)\..\GameData\kOS-IR</KSPBT_ModRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ModReference Include="kOS">
+      <DLLPath>GameData\kOS\Plugins\kOS.dll</DLLPath>
+      <CKANIdentifier>kOS</CKANIdentifier>
+    </ModReference>
+    <ModReference Include="InfernalRobotics">
+      <DLLPath>GameData\MagicSmokeIndustries/Plugins/InfernalRobotics_v3.dll</DLLPath>
+      <CKANIdentifier>InfernalRoboticsNext</CKANIdentifier>
+    </ModReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="KSPBuildTools" Version="1.1.1" />
+  </ItemGroup>
+</Project>
