@@ -15,6 +15,9 @@
       <DLLPath>GameData\kOS\Plugins\kOS.dll</DLLPath>
       <CKANIdentifier>kOS</CKANIdentifier>
     </ModReference>
+    <ModReference Include="kOS.Safe">
+      <DLLPath>GameData\kOS\Plugins\kOS.Safe.dll</DLLPath>
+    </ModReference>
     <ModReference Include="InfernalRobotics">
       <DLLPath>GameData\MagicSmokeIndustries/Plugins/InfernalRobotics_v3.dll</DLLPath>
       <CKANIdentifier>InfernalRoboticsNext</CKANIdentifier>
