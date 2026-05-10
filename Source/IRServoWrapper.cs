@@ -8,11 +8,11 @@ namespace kOS.AddOns.InfernalRobotics
     [kOS.Safe.Utilities.KOSNomenclature("IRServo")]
     public class IRServoWrapper : Structure
     {
-        private readonly IRWrapper.IServo servo;
+        private readonly InfernalRobotics_v3.Interfaces.IServo servo;
         private readonly SharedObjects shared;
         private readonly PartValue partValue;
 
-        public IRServoWrapper(IRWrapper.IServo init, SharedObjects shared)
+        public IRServoWrapper(InfernalRobotics_v3.Interfaces.IServo init, SharedObjects shared)
         {
             servo = init;
             this.shared = shared;

@@ -1,7 +1,9 @@
-﻿using kOS.Safe.Encapsulation;
+﻿using InfernalRobotics_v3.Command;
+using InfernalRobotics_v3.Interfaces;
+using kOS.Safe.Encapsulation;
 using kOS.Safe.Encapsulation.Suffixes;
-using kOS.Suffixed;
 using kOS.Safe.Exceptions;
+using kOS.Suffixed;
 using System.Collections.Generic;
 
 namespace kOS.AddOns.InfernalRobotics
@@ -9,10 +11,10 @@ namespace kOS.AddOns.InfernalRobotics
     [kOS.Safe.Utilities.KOSNomenclature("IRControlGroup")]
     public class IRControlGroupWrapper : Structure
     {
-        private readonly IRWrapper.IControlGroup cg;
+        private readonly IServoGroup cg;
         private readonly SharedObjects shared;
 
-        public IRControlGroupWrapper(IRWrapper.IControlGroup init, SharedObjects shared)
+        public IRControlGroupWrapper(IServoGroup init, SharedObjects shared)
         {
             cg = init;
             this.shared = shared;
@@ -43,12 +45,9 @@ namespace kOS.AddOns.InfernalRobotics
         {
             var list = new List <IRServoWrapper> ();
 
-            if(IRWrapper.APIReady)
+            foreach(var s in cg.Servos)
             {
-                foreach(IRWrapper.IServo s in cg.Servos)
-                {
-                    list.Add(new IRServoWrapper(s, shared));
-                }
+                list.Add(new IRServoWrapper(s, shared));
             }
             
             return ListValue.CreateList(list);
@@ -56,14 +55,9 @@ namespace kOS.AddOns.InfernalRobotics
 
         public VesselTarget GetVessel()
         {
-            if (IRWrapper.APIReady) 
-            {
-                //IF IR version is 0.21.4 or below IR API may return null, but it also means that IR API only returns groups for ActiveVessel
-                //so returning the ActiveVessel should work
-                return cg.Vessel != null ? VesselTarget.CreateOrGetExisting(cg.Vessel, shared) : VesselTarget.CreateOrGetExisting(FlightGlobals.ActiveVessel, shared);
-            } 
-            else
-                return VesselTarget.CreateOrGetExisting(shared.Vessel, shared); //user should not be able to get here anyway, but to avoid null will return shared.Vessel
+            //IF IR version is 0.21.4 or below IR API may return null, but it also means that IR API only returns groups for ActiveVessel
+            //so returning the ActiveVessel should work
+            return cg.Vessel != null ? VesselTarget.CreateOrGetExisting(cg.Vessel, shared) : VesselTarget.CreateOrGetExisting(FlightGlobals.ActiveVessel, shared);
         }
 
         public void ThrowIfNotCPUVessel()

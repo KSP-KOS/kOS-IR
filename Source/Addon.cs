@@ -1,4 +1,5 @@
-﻿using kOS.Safe.Encapsulation;
+﻿using InfernalRobotics_v3.Command;
+using kOS.Safe.Encapsulation;
 using kOS.Safe.Encapsulation.Suffixes;
 using kOS.Safe.Exceptions;
 using kOS.Suffixed.Part;
@@ -26,12 +27,7 @@ namespace kOS.AddOns.InfernalRobotics
         {
             var list = new ListValue();
 
-            if (!IRWrapper.APIReady)
-            {
-                throw new KOSUnavailableAddonException("IR:GROUPS", "Infernal Robotics");
-            }
-
-            var controlGroups = IRWrapper.IRController.ServoGroups;
+            var controlGroups = ControllerFlight.Instance.ServoGroups;
 
             if (controlGroups == null)
             {
@@ -39,7 +35,7 @@ namespace kOS.AddOns.InfernalRobotics
                 return list;
             }
 
-            foreach (IRWrapper.IControlGroup cg in controlGroups)
+            foreach (var cg in controlGroups)
             {
                 if (cg.Vessel == null || cg.Vessel == shared.Vessel)
                     list.Add(new IRControlGroupWrapper(cg, shared));
@@ -52,12 +48,7 @@ namespace kOS.AddOns.InfernalRobotics
         {
             var list = new ListValue();
 
-            if (!IRWrapper.APIReady)
-            {
-                throw new KOSUnavailableAddonException("IR:ALLSERVOS", "Infernal Robotics");
-            }
-
-            var controlGroups = IRWrapper.IRController.ServoGroups;
+            var controlGroups = ControllerFlight.Instance.ServoGroups;
 
             if (controlGroups == null)
             {
@@ -65,12 +56,12 @@ namespace kOS.AddOns.InfernalRobotics
                 return list;
             }
 
-            foreach (IRWrapper.IControlGroup cg in controlGroups)
+            foreach (var cg in controlGroups)
             {
                 if (cg.Servos == null || (cg.Vessel != null && cg.Vessel != shared.Vessel))
                     continue;
 
-                foreach (IRWrapper.IServo s in cg.Servos)
+                foreach (var s in cg.Servos)
                 {
                     list.Add(new IRServoWrapper(s, shared));
                 }
@@ -83,12 +74,7 @@ namespace kOS.AddOns.InfernalRobotics
         {
             var list = new ListValue();
 
-            if (!IRWrapper.APIReady)
-            {
-                throw new KOSUnavailableAddonException("IR:PARTSERVOS", "Infernal Robotics");
-            }
-
-            var controlGroups = IRWrapper.IRController.ServoGroups;
+            var controlGroups = ControllerFlight.Instance.ServoGroups;
 
             if (controlGroups == null)
             {
@@ -96,12 +82,12 @@ namespace kOS.AddOns.InfernalRobotics
                 return list;
             }
 
-            foreach (IRWrapper.IControlGroup cg in controlGroups)
+            foreach (var cg in controlGroups)
             {
                 if (cg.Servos == null || (cg.Vessel != null && cg.Vessel != shared.Vessel))
                     continue;
 
-                foreach (IRWrapper.IServo s in cg.Servos)
+                foreach (var s in cg.Servos)
                 {
                     if (s.UID == pv.Part.craftID)
                         list.Add(new IRServoWrapper(s, shared));
@@ -113,7 +99,7 @@ namespace kOS.AddOns.InfernalRobotics
 
         public override BooleanValue Available()
         {
-            return IRWrapper.APIReady;
+            return true;
         }
     }
 }
